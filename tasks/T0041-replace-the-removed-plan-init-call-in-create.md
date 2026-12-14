@@ -10,6 +10,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-14T22:43:58Z"
 ---
 # T0041: Replace the removed plan init call in create, its docs and tests with plan project init --store branch
 
@@ -55,4 +58,7 @@ Size estimate: 6 files, 40 lines
   - Files touched: 7.
   - Lines touched: 48.
   - Reopenings: 0.
+
+- [2026-12-14] **[Review]**
+  Round 1 requested (mode: agent).
 
