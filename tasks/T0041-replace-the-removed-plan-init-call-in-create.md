@@ -4,9 +4,9 @@ owner: "@claude-code"
 needs: []
 branch: —
 worktree: —
-status: active
+status: completed
 started_at: "2026-12-14T22:40:37Z"
-ended_at: —
+ended_at: "2026-12-14T22:44:51Z"
 review: agent
 preview: none
 protocol: standard
@@ -15,6 +15,7 @@ review_round: 1
 review_requested_at: "2026-12-14T22:43:58Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261214-682a5f
+completion-commit: e698d426df07049f273e1f98950a65cb3fe2defe
 ---
 # T0041: Replace the removed plan init call in create, its docs and tests with plan project init --store branch
 
