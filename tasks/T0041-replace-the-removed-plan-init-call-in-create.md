@@ -44,3 +44,6 @@ Size estimate: 6 files, 40 lines
   Fixed a pre-existing conftest write-guard false positive from shutil.rmtree dir_fd removals, since it failed devops check on main; splitting would leave this task unverifiable.
   - Undeclared files: tests/conftest.py, tests/test_guard.py (added).
 
+- [2026-12-14] **[Decided]**
+  Kept the plan-managed AGENTS.md marker comment naming plan init, since plan owns that block.
+
