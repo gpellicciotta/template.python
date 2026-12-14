@@ -1,11 +1,11 @@
 ---
 id: T0041
-owner: ~
+owner: "@claude-code"
 needs: []
 branch: —
 worktree: —
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-14T22:40:37Z"
 ended_at: —
 review: agent
 preview: none
@@ -29,7 +29,7 @@ Size estimate: 6 files, 40 lines
 - docs/requirements.md
 
 ## Task Execution Steps
-- [ ] **[Implement]** Change the expected init command in the scaffold and CLI tests to plan project init.
+- [x] **[Implement]** Change the expected init command in the scaffold and CLI tests to plan project init.
 - [ ] **[Verify]**    Run the tests and confirm they fail on the old command.
 - [ ] **[Implement]** Replace the init command in scaffold.py and every documentation mention.
 - [ ] **[Verify]**    Run devops check and a real create into a temporary directory.
