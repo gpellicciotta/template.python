@@ -13,6 +13,8 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v3.0.1-pre
+- CLI: Fixed `create` failing and rolling back by running `plan project init --store branch` instead of the removed `plan init`.
+- DevEx: Fixed the test write guard flagging `shutil.rmtree` removals inside temporary directories as repository writes.
 
 ## v3.0.0 [released: 2026-11-12]
 - DevEx: Made `devops.py lint`, `check`, and CI run `lint-markdown check`, failing the build on Markdown violations.

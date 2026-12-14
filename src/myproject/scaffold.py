@@ -41,7 +41,7 @@ _EXCLUDED_NAMES = {
     "logs",
 }
 #: Commands run in a new project once its files are in place, as executable name and arguments.
-_INIT_COMMANDS = (("git", "init"), ("plan", "init", "--store", "branch"))
+_INIT_COMMANDS = (("git", "init"), ("plan", "project", "init", "--store", "branch"))
 _PLAN_BLOCK = re.compile(r"<!-- BEGIN plan(?:\s[^>]*?)? -->.*?<!-- END plan -->\s*", flags=re.DOTALL)
 
 

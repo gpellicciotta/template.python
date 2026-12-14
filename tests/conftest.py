@@ -63,20 +63,34 @@ def guard_against_real_state_writes(tmp_path_factory, request):
     def audit(event, args):
         if not active:
             return
+        # Pairs of (path, dir_fd); a relative path with a directory descriptor resolves against that directory.
         paths = ()
         if event == "open":
             if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
-                paths = args[:1]
-        elif event in {"os.remove", "os.rmdir", "os.mkdir", "os.chmod", "os.truncate", "os.utime"}:
-            paths = args[:1]
+                paths = ((args[0], None),)
+        elif event in {"os.remove", "os.rmdir"}:
+            paths = ((args[0], args[1]),)
+        elif event in {"os.mkdir", "os.chmod"}:
+            paths = ((args[0], args[2]),)
+        elif event == "os.utime":
+            paths = ((args[0], args[3]),)
+        elif event == "os.truncate":
+            paths = ((args[0], None),)
         elif event in {"os.rename", "os.link"}:
-            paths = args[:2]
+            paths = ((args[0], args[2]), (args[1], args[3]))
         elif event == "os.symlink":
-            paths = args[1:2]
-        for value in paths:
+            paths = ((args[1], args[2]),)
+        for value, dir_fd in paths:
             if not isinstance(value, (str, bytes, os.PathLike)):
                 continue
-            path = Path(os.fsdecode(value)).resolve()
+            path = Path(os.fsdecode(value))
+            if not path.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
+                try:
+                    path = Path(os.readlink(f"/proc/self/fd/{dir_fd}")) / path
+                except OSError:
+                    # The descriptor's directory is unknown here; the end-of-test snapshot still catches real writes.
+                    continue
+            path = path.resolve()
             if path.is_relative_to(temporary):
                 continue
             if path.is_relative_to(REPO_ROOT) and any(

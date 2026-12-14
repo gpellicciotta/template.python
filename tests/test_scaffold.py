@@ -99,7 +99,7 @@ def test_create_runs_git_and_plan_in_destination(tmp_path, monkeypatch):
     monkeypatch.setattr(scaffold.shutil, "which", lambda name: name)
     monkeypatch.setattr(scaffold.subprocess, "run", lambda args, **kwargs: calls.append((args, kwargs)))
     destination = create_project("demo", str(tmp_path / "out"), template_root=root)
-    assert [args for args, _ in calls] == [["git", "init"], ["plan", "init", "--store", "branch"]]
+    assert [args for args, _ in calls] == [["git", "init"], ["plan", "project", "init", "--store", "branch"]]
     assert all(options["cwd"] == destination and options["check"] for _, options in calls)
 
 
@@ -162,7 +162,7 @@ def test_create_with_fake_plan_on_path(tmp_path, monkeypatch):
     monkeypatch.setenv("PATH", str(tools) + os.pathsep + os.environ["PATH"])
     destination = create_project("demo", str(tmp_path / "out"), template_root=root)
     lines = (destination / "plan-call.txt").read_text().splitlines()
-    assert lines[0].strip() == "init --store branch"
+    assert lines[0].strip() == "project init --store branch"
     assert Path(lines[1]) == destination
 
 
@@ -210,7 +210,7 @@ def test_plan_project_reports_changes_without_writing(tmp_path, monkeypatch):
     assert plan.renamed == [("src/myproject", "src/demo")]
     assert plan.rewritten == ["AGENTS.md", "pyproject.toml", "src/demo/cli.py"]
     assert plan.reset == ["AGENTS.md", "CHANGELOG.md", "pyproject.toml"]
-    assert plan.commands == ["git init", "plan init --store branch"]
+    assert plan.commands == ["git init", "plan project init --store branch"]
 
 
 def test_plan_project_keeps_package_name_without_rename(tmp_path, monkeypatch):

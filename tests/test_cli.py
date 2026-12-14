@@ -313,7 +313,7 @@ def test_create_dry_run_reports_changes_without_writing(output_dir, monkeypatch,
         "Would reset: CHANGELOG.md",
         "Would reset: pyproject.toml",
         "Would run: git init",
-        "Would run: plan init --store branch",
+        "Would run: plan project init --store branch",
     ):
         assert line in lines
     assert not any(line.startswith("Would copy: .plan/") for line in lines)
@@ -333,7 +333,7 @@ def test_create_dry_run_json(output_dir, monkeypatch, capsys):
     assert document["renamed"] == [{"from": "src/myproject", "to": "src/demo"}]
     assert "src/demo/cli.py" in document["rewritten"]
     assert document["reset"][:2] == ["AGENTS.md", "CHANGELOG.md"]
-    assert document["commands"] == ["git init", "plan init --store branch"]
+    assert document["commands"] == ["git init", "plan project init --store branch"]
     assert list(output_dir.iterdir()) == []
 
 
@@ -371,7 +371,7 @@ def test_create_dry_run_entry_point_writes_nothing(output_dir, installed_plan):
     lines = result.stdout.splitlines()
     assert lines[0] == f"Would create new project at {output_dir / 'demo'}"
     assert "Would rename: src/myproject -> src/demo" in lines
-    assert "Would run: plan init --store branch" in lines
+    assert "Would run: plan project init --store branch" in lines
     assert list(output_dir.iterdir()) == []
 
 

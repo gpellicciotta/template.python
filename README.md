@@ -141,7 +141,7 @@ if `-o` is omitted), automating the renames described in [Starting a New Project
 Run it from an editable install of this template (i.e. after `python scripts/bootstrap-dev-environment.py` or
 `pip install -e ".[dev]"` in this repo).
 Install `git` and `plan` on `PATH` before running `create`.
-The command runs `git init` and `plan init --store branch` in the new project.
+The command runs `git init` and `plan project init --store branch` in the new project.
 Its plan store lives on the `plan` branch at `.plan/`, with an ignored root `PLAN.md` link.
 Initialization failures remove the generated directory and return exit code `1`.
 
@@ -152,7 +152,7 @@ Text mode prints one `Would {{change}}: {{item}}` line per change; JSON mode lis
 - `renamed`: `{"from", "to"}` directory renames, relative to the new project.
 - `rewritten`: new-project files whose placeholder names change.
 - `reset`: new-project files replaced or reset, such as `CHANGELOG.md` and `pyproject.toml`.
-- `commands`: commands to run in the new project, such as `plan init --store branch`.
+- `commands`: commands to run in the new project, such as `plan project init --store branch`.
 
 ```bash
 myproject create my-app -o ../ --dry-run   # Would create new project at ..., then one line per change
@@ -206,6 +206,6 @@ silently rather than loudly:
 - This README's title, and [AGENTS.md](AGENTS.md)'s summary, Architecture, Project Conventions, and Boundaries sections
 - [CHANGELOG.md](CHANGELOG.md) — replace the placeholder with your project's actual first entry once there's something real to release
 - Skip `.plan/`, `PLAN.md`, and `plan.code-workspace` when copying; preserve their ignore rules.
-- Run `git init` and `plan init --store branch` in the new project to initialize its own plan store.
+- Run `git init` and `plan project init --store branch` in the new project to initialize its own plan store.
 
 Then follow [Quick Start](#quick-start-windowslinuxmacos) to verify the rename didn't break anything before writing real code.
