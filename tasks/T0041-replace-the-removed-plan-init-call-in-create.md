@@ -30,7 +30,7 @@ Size estimate: 6 files, 40 lines
 
 ## Task Execution Steps
 - [x] **[Implement]** Change the expected init command in the scaffold and CLI tests to plan project init.
-- [ ] **[Verify]**    Run the tests and confirm they fail on the old command.
+- [x] **[Verify]**    Run the tests and confirm they fail on the old command.
 - [ ] **[Implement]** Replace the init command in scaffold.py and every documentation mention.
 - [ ] **[Verify]**    Run devops check and a real create into a temporary directory.
 - [ ] **[Doc]**       Add a CHANGELOG.md fix entry.
