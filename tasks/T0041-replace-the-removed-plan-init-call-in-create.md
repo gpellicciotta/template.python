@@ -33,7 +33,7 @@ Size estimate: 6 files, 40 lines
 - [x] **[Verify]**    Run the tests and confirm they fail on the old command.
 - [x] **[Implement]** Replace the init command in scaffold.py and every documentation mention.
 - [x] **[Verify]**    Run devops check and a real create into a temporary directory.
-- [ ] **[Doc]**       Add a CHANGELOG.md fix entry.
+- [x] **[Doc]**       Add a CHANGELOG.md fix entry.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
