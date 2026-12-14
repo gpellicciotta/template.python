@@ -47,3 +47,6 @@ Size estimate: 6 files, 40 lines
 - [2026-12-14] **[Decided]**
   Kept the plan-managed AGENTS.md marker comment naming plan init, since plan owns that block.
 
+- [2026-12-14] **[Verify]**
+  devops check passed: 73 fast and 27 slow tests; real create produced a .plan store and PLAN.md link.
+
