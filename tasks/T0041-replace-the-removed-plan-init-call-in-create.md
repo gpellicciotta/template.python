@@ -39,3 +39,8 @@ Size estimate: 6 files, 40 lines
 ## Execution Log
 - [2026-12-14] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-14] **[Decided]**
+  Fixed a pre-existing conftest write-guard false positive from shutil.rmtree dir_fd removals, since it failed devops check on main; splitting would leave this task unverifiable.
+  - Undeclared files: tests/conftest.py, tests/test_guard.py (added).
+
