@@ -10,9 +10,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-14T22:43:58Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261214-682a5f
 ---
 # T0041: Replace the removed plan init call in create, its docs and tests with plan project init --store branch
 
@@ -37,7 +39,7 @@ Size estimate: 6 files, 40 lines
 - [x] **[Implement]** Replace the init command in scaffold.py and every documentation mention.
 - [x] **[Verify]**    Run devops check and a real create into a temporary directory.
 - [x] **[Doc]**       Add a CHANGELOG.md fix entry.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-14] **[Doc]**
@@ -61,4 +63,11 @@ Size estimate: 6 files, 40 lines
 
 - [2026-12-14] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-14] **[Review]**
+  Round 1 approved by @gemini: Approved.
+  - Findings: [review-findings-1.md](T0041-replace-the-removed-plan-init-call-in-create/review-findings-1.md).
+
+- [2026-12-14] **[Complete]**
+  Made create run plan project init --store branch, updated docs and tests, and fixed the conftest write-guard false positive; approved by @gemini.
 
